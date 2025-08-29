@@ -1,0 +1,366 @@
+﻿@model Crf_Track.Models.CRF_ADDCRF
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "CRF Details";
+}
+
+<div class="details-container">
+    <div class="page-header">
+        <div class="header-content">
+            <h1 class="main-title">CRF Details</h1>
+            <div class="crf-id-badge">CRF #@Model.CrfId</div>
+        </div>
+    </div>
+
+    <div class="details-card">
+        <div class="card-grid">
+            <!-- Left Column -->
+            <div class="info-section">
+                <h2 class="section-title">Basic Information</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-icon">👤</div>
+                        <div class="info-content">
+                            <label>Name</label>
+                            <span>@Model.CrfName</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">🏢</div>
+                        <div class="info-content">
+                            <label>Department</label>
+                            <span>@Model.CrfDepartment</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="info-section">
+                <h2 class="section-title">Timeline</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-icon">📅</div>
+                        <div class="info-content">
+                            <label>Requested Date</label>
+                            <span>@Model.CrfRequestedDate.ToShortDateString()</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">🎯</div>
+                        <div class="info-content">
+                            <label>Target Date</label>
+                            <span>@Model.CrfTargetDate.ToShortDateString()</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-section">
+            <div class="status-grid">
+                <div class="status-item">
+                    <h3>Overall Status</h3>
+                    <div class="status-badge @GetStatusClass(Model.Status)">
+                        <span class="status-icon">
+                            @(Model.Status == "Approved" ? "✓" : 
+                              Model.Status == "Rejected" ? "✕" : "⌛")
+                        </span>
+                        @Model.Status
+                    </div>
+                </div>
+                
+                <div class="status-item">
+                    <h3>Developer Status</h3>
+                    <div class="status-badge @GetStatusClass(Model.CrfDevStatus)">
+                        <span class="status-icon">
+                            @(Model.CrfDevStatus == "Approved" ? "✓" : 
+                              Model.CrfDevStatus == "Rejected" ? "✕" : "⌛")
+                        </span>
+                        @Model.CrfDevStatus
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions-section">
+            <a href="@Url.Action("Status", "CRF")" class="back-button">
+                <span class="button-icon">←</span>
+                Back to List
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Container and Layout */
+.details-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Header Styling */
+.page-header {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.header-content {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 1.5rem;
+    background: white;
+    border-radius: 50px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.main-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #2c3e50;
+    margin: 0;
+}
+
+.crf-id-badge {
+    background: #ffd700;
+    color: #000;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* Card Styling */
+.details-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    animation: slideUp 0.5s ease-out;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* Section Styling */
+.info-section {
+    padding: 1.5rem;
+    background: #f8f9fa;
+    border-radius: 15px;
+    transition: transform 0.3s ease;
+}
+
+.info-section:hover {
+    transform: translateY(-5px);
+}
+
+.section-title {
+    font-size: 1.3rem;
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #ffd700;
+}
+
+/* Info Grid Styling */
+.info-grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease;
+}
+
+.info-item:hover {
+    transform: translateX(5px);
+}
+
+.info-icon {
+    font-size: 1.5rem;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f0f0;
+    border-radius: 10px;
+}
+
+.info-content {
+    flex: 1;
+}
+
+.info-content label {
+    display: block;
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 0.25rem;
+}
+
+.info-content span {
+    font-size: 1.1rem;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+/* Status Section */
+.status-section {
+    margin: 2rem 0;
+    padding: 2rem;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    text-align: center;
+}
+
+.status-item h3 {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 1rem;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: transform 0.3s ease;
+}
+
+.status-badge:hover {
+    transform: scale(1.05);
+}
+
+.status-icon {
+    font-size: 1.2rem;
+}
+
+/* Status Colors */
+.badge-approved {
+    background: #d4edda;
+    color: #155724;
+}
+
+.badge-rejected {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.badge-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+/* Actions Section */
+.actions-section {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    background: #dc3545;
+    color: white;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+}
+
+.back-button:hover {
+    background: #c82333;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(220, 53, 69, 0.4);
+    color: white;
+    text-decoration: none;
+}
+
+.button-icon {
+    font-size: 1.2rem;
+}
+
+/* Animations */
+@@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Adjustments */
+@@media (max-width: 768px) {
+    .details-container {
+        margin: 1rem;
+        padding: 0;
+    }
+
+    .header-content {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .details-card {
+        padding: 1rem;
+    }
+
+    .status-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+@functions {
+    public string GetStatusClass(string status)
+    {
+        return status switch
+        {
+            "Approved" => "badge-approved",
+            "Rejected" => "badge-rejected",
+            "Pending" => "badge-pending",
+            _ => "badge-pending"
+        };
+    }
+}

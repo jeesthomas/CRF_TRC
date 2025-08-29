@@ -1,0 +1,725 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\155560\\source\\repos\\Crf_Track\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\startup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\startup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\models\\crf_userlogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\models\\crf_userlogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\models\\crf_addcrf.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\models\\crf_addcrf.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\controllers\\crfcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\controllers\\crfcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\models\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\models\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\views\\shared\\_loginlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\views\\shared\\_loginlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\crf_track.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\crf_track.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\views\\crf\\addcrf.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\views\\crf\\addcrf.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\views\\crf\\cost.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\views\\crf\\cost.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\models\\costviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\models\\costviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\views\\crf\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\views\\crf\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\migrations\\20250208042708_newvalues.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\migrations\\20250208042708_newvalues.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\views\\account\\adduser.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\views\\account\\adduser.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\views\\crf\\status.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\views\\crf\\status.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\models\\changepasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\models\\changepasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\models\\assignmentviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\models\\assignmentviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\views\\crf\\crfreport.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\views\\crf\\crfreport.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\views\\crf\\assignlist.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\views\\crf\\assignlist.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\views\\crf\\assigndetail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\views\\crf\\assigndetail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\views\\crf\\approval.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\views\\crf\\approval.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\models\\dashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\models\\dashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\views\\crf\\assignsuccess.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\views\\crf\\assignsuccess.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\migrations\\applicationdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\migrations\\applicationdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Migrations\\20250131042348_AddDepartmentToCRF_MASTER.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Crf_Track\\Migrations\\20250131042348_AddDepartmentToCRF_MASTER.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\155560\\source\\repos\\Crf_Track\\SQLQuery1.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SQLQuery1.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Migrations\\20250129103050_UpdateUserLoginPage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Crf_Track\\Migrations\\20250129103050_UpdateUserLoginPage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Migrations\\20250129094722_InitialCreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Crf_Track\\Migrations\\20250129094722_InitialCreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\migrations\\20250204064750_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\migrations\\20250204064750_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\migrations\\20250207060838_addstatustocrf_addcrf.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\migrations\\20250207060838_addstatustocrf_addcrf.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|c:\\users\\155560\\source\\repos\\crf_track\\crf_track\\models\\developerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{17B3AB13-369D-4D24-BC4D-D98C601E81DA}|Crf_Track\\Crf_Track.csproj|solutionrelative:crf_track\\models\\developerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 7,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Crf_Track\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Crf_Track\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAzwC0AAABcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-12-17T06:56:35.885Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Program.cs",
+              "RelativeDocumentMoniker": "Crf_Track\\Program.cs",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Program.cs",
+              "RelativeToolTip": "Crf_Track\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-06T09:39:23.453Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Startup.cs",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Startup.cs",
+              "RelativeDocumentMoniker": "Crf_Track\\Startup.cs",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Startup.cs",
+              "RelativeToolTip": "Crf_Track\\Startup.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAmwFcAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-06T09:39:21.353Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Crf_Track\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Crf_Track\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAI0AAAAAAAAAAAAowLIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-12-13T05:28:33.918Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "Crf_Track\\Views\\Account\\Login.cshtml",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "Crf_Track\\Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAAHgAAAAAAAAAAAAowI8AAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-01-28T06:09:30.016Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "Crf_Track\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "Crf_Track\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAJ0AAAAAAAAAAAAcwBgAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-28T05:13:44.001Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\appsettings.json",
+              "RelativeDocumentMoniker": "Crf_Track\\appsettings.json",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\appsettings.json",
+              "RelativeToolTip": "Crf_Track\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-01-06T10:07:58.309Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "CRF_USERLOGIN.cs",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Models\\CRF_USERLOGIN.cs",
+              "RelativeDocumentMoniker": "Crf_Track\\Models\\CRF_USERLOGIN.cs",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Models\\CRF_USERLOGIN.cs",
+              "RelativeToolTip": "Crf_Track\\Models\\CRF_USERLOGIN.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvxAAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-25T05:22:57.834Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "CRF_ADDCRF.cs",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Models\\CRF_ADDCRF.cs",
+              "RelativeDocumentMoniker": "Crf_Track\\Models\\CRF_ADDCRF.cs",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Models\\CRF_ADDCRF.cs",
+              "RelativeToolTip": "Crf_Track\\Models\\CRF_ADDCRF.cs",
+              "ViewState": "AgIAADIAAAAAAAAAAAAUwEIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-03T04:51:01.011Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "DashboardController.cs",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Controllers\\DashboardController.cs",
+              "RelativeDocumentMoniker": "Crf_Track\\Controllers\\DashboardController.cs",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Controllers\\DashboardController.cs",
+              "RelativeToolTip": "Crf_Track\\Controllers\\DashboardController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-17T11:22:44.42Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "CRFController.cs",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Controllers\\CRFController.cs",
+              "RelativeDocumentMoniker": "Crf_Track\\Controllers\\CRFController.cs",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Controllers\\CRFController.cs",
+              "RelativeToolTip": "Crf_Track\\Controllers\\CRFController.cs",
+              "ViewState": "AgIAAA4CAAAAAAAAAADwvxoCAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-12-21T04:39:53.44Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Models\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "Crf_Track\\Models\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Models\\ApplicationDbContext.cs",
+              "RelativeToolTip": "Crf_Track\\Models\\ApplicationDbContext.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAkwG0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-12-31T05:19:46.244Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Crf_Track.csproj",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Crf_Track.csproj",
+              "RelativeDocumentMoniker": "Crf_Track\\Crf_Track.csproj",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Crf_Track.csproj",
+              "RelativeToolTip": "Crf_Track\\Crf_Track.csproj",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAABoAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-01-29T03:39:04.121Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "Crf_Track\\Views\\_ViewStart.cshtml",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\_ViewStart.cshtml",
+              "RelativeToolTip": "Crf_Track\\Views\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-29T03:40:34.375Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Crf_Track\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Crf_Track\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFYBAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-12-13T05:28:44.069Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "_LoginLayout.cshtml",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\Shared\\_LoginLayout.cshtml",
+              "RelativeDocumentMoniker": "Crf_Track\\Views\\Shared\\_LoginLayout.cshtml",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\Shared\\_LoginLayout.cshtml",
+              "RelativeToolTip": "Crf_Track\\Views\\Shared\\_LoginLayout.cshtml",
+              "ViewState": "AgIAAGUAAAAAAAAAAAAmwO8AAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-25T10:39:35.311Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "CostViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Models\\CostViewModel.cs",
+              "RelativeDocumentMoniker": "Crf_Track\\Models\\CostViewModel.cs",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Models\\CostViewModel.cs",
+              "RelativeToolTip": "Crf_Track\\Models\\CostViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T06:42:40.77Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Addcrf.cshtml",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\CRF\\Addcrf.cshtml",
+              "RelativeDocumentMoniker": "Crf_Track\\Views\\CRF\\Addcrf.cshtml",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\CRF\\Addcrf.cshtml",
+              "RelativeToolTip": "Crf_Track\\Views\\CRF\\Addcrf.cshtml",
+              "ViewState": "AgIAAGMAAAAAAAAAAAAAAG0AAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-12-21T04:38:07.498Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Cost.cshtml",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\CRF\\Cost.cshtml",
+              "RelativeDocumentMoniker": "Crf_Track\\Views\\CRF\\Cost.cshtml",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\CRF\\Cost.cshtml",
+              "RelativeToolTip": "Crf_Track\\Views\\CRF\\Cost.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIEAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-10T06:23:47.939Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\CRF\\Details.cshtml",
+              "RelativeDocumentMoniker": "Crf_Track\\Views\\CRF\\Details.cshtml",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\CRF\\Details.cshtml",
+              "RelativeToolTip": "Crf_Track\\Views\\CRF\\Details.cshtml",
+              "ViewState": "AgIAABsBAAAAAAAAAAAYwCEBAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-05T05:06:09.5Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "ErrorViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Models\\ErrorViewModel.cs",
+              "RelativeDocumentMoniker": "Crf_Track\\Models\\ErrorViewModel.cs",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Models\\ErrorViewModel.cs",
+              "RelativeToolTip": "Crf_Track\\Models\\ErrorViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAcAAAAFAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-08T05:43:02.886Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "20250208042708_newvalues.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Migrations\\20250208042708_newvalues.Designer.cs",
+              "RelativeDocumentMoniker": "Crf_Track\\Migrations\\20250208042708_newvalues.Designer.cs",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Migrations\\20250208042708_newvalues.Designer.cs",
+              "RelativeToolTip": "Crf_Track\\Migrations\\20250208042708_newvalues.Designer.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAuwA8AAAASAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-08T06:44:35.856Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Status.cshtml",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\CRF\\Status.cshtml",
+              "RelativeDocumentMoniker": "Crf_Track\\Views\\CRF\\Status.cshtml",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\CRF\\Status.cshtml",
+              "RelativeToolTip": "Crf_Track\\Views\\CRF\\Status.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAA4AAABCAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-05T03:47:51.485Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Adduser.cshtml",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\Account\\Adduser.cshtml",
+              "RelativeDocumentMoniker": "Crf_Track\\Views\\Account\\Adduser.cshtml",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\Account\\Adduser.cshtml",
+              "RelativeToolTip": "Crf_Track\\Views\\Account\\Adduser.cshtml",
+              "ViewState": "AQIAADwAAAAAAAAAAIBZwA4AAAAeAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-01-29T09:04:24.743Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Error.cshtml",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\Shared\\Error.cshtml",
+              "RelativeDocumentMoniker": "Crf_Track\\Views\\Shared\\Error.cshtml",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\Shared\\Error.cshtml",
+              "RelativeToolTip": "Crf_Track\\Views\\Shared\\Error.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAMAAAAtAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-08T05:44:06.442Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "Crf_Track\\Properties\\launchSettings.json",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Properties\\launchSettings.json",
+              "RelativeToolTip": "Crf_Track\\Properties\\launchSettings.json",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAQAAAAkAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-03-04T04:12:27.249Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "CRFReport.cshtml",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\CRF\\CRFReport.cshtml",
+              "RelativeDocumentMoniker": "Crf_Track\\Views\\CRF\\CRFReport.cshtml",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\CRF\\CRFReport.cshtml",
+              "RelativeToolTip": "Crf_Track\\Views\\CRF\\CRFReport.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAGAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-17T05:40:27.217Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "ChangePasswordViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Models\\ChangePasswordViewModel.cs",
+              "RelativeDocumentMoniker": "Crf_Track\\Models\\ChangePasswordViewModel.cs",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Models\\ChangePasswordViewModel.cs",
+              "RelativeToolTip": "Crf_Track\\Models\\ChangePasswordViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABMAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-21T10:36:02.976Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "AssignmentViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Models\\AssignmentViewModel.cs",
+              "RelativeDocumentMoniker": "Crf_Track\\Models\\AssignmentViewModel.cs",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Models\\AssignmentViewModel.cs",
+              "RelativeToolTip": "Crf_Track\\Models\\AssignmentViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAwAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-15T04:35:47.449Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "AssignList.cshtml",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\CRF\\AssignList.cshtml",
+              "RelativeDocumentMoniker": "Crf_Track\\Views\\CRF\\AssignList.cshtml",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\CRF\\AssignList.cshtml",
+              "RelativeToolTip": "Crf_Track\\Views\\CRF\\AssignList.cshtml",
+              "ViewState": "AQIAAB4AAAAAAAAAAADwv0YAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-15T04:41:10.044Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "AssignDetail.cshtml",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\CRF\\AssignDetail.cshtml",
+              "RelativeDocumentMoniker": "Crf_Track\\Views\\CRF\\AssignDetail.cshtml",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\CRF\\AssignDetail.cshtml",
+              "RelativeToolTip": "Crf_Track\\Views\\CRF\\AssignDetail.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAGIAAAAHAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-15T09:07:02.326Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Approval.cshtml",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\CRF\\Approval.cshtml",
+              "RelativeDocumentMoniker": "Crf_Track\\Views\\CRF\\Approval.cshtml",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\CRF\\Approval.cshtml",
+              "RelativeToolTip": "Crf_Track\\Views\\CRF\\Approval.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAJwBAAAJAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-14T04:59:14.125Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "DashboardViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Models\\DashboardViewModel.cs",
+              "RelativeDocumentMoniker": "Crf_Track\\Models\\DashboardViewModel.cs",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Models\\DashboardViewModel.cs",
+              "RelativeToolTip": "Crf_Track\\Models\\DashboardViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAYAAAAcAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-17T06:49:22.359Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "AssignSuccess.cshtml",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\CRF\\AssignSuccess.cshtml",
+              "RelativeDocumentMoniker": "Crf_Track\\Views\\CRF\\AssignSuccess.cshtml",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\CRF\\AssignSuccess.cshtml",
+              "RelativeToolTip": "Crf_Track\\Views\\CRF\\AssignSuccess.cshtml",
+              "ViewState": "AQIAAAwAAAAAAAAAACBjwCoAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-15T09:27:19.948Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "DeveloperViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Models\\DeveloperViewModel.cs",
+              "RelativeDocumentMoniker": "Crf_Track\\Models\\DeveloperViewModel.cs",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Models\\DeveloperViewModel.cs",
+              "RelativeToolTip": "Crf_Track\\Models\\DeveloperViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAkAAAAFAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-15T04:36:28.488Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "ApplicationDbContextModelSnapshot.cs",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Migrations\\ApplicationDbContextModelSnapshot.cs",
+              "RelativeDocumentMoniker": "Crf_Track\\Migrations\\ApplicationDbContextModelSnapshot.cs",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Migrations\\ApplicationDbContextModelSnapshot.cs",
+              "RelativeToolTip": "Crf_Track\\Migrations\\ApplicationDbContextModelSnapshot.cs",
+              "ViewState": "AQIAAH8AAAAAAAAAACBjwAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-08T06:28:37.083Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "20250207060838_AddStatusToCRF_ADDCRF.cs",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Migrations\\20250207060838_AddStatusToCRF_ADDCRF.cs",
+              "RelativeDocumentMoniker": "Crf_Track\\Migrations\\20250207060838_AddStatusToCRF_ADDCRF.cs",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Migrations\\20250207060838_AddStatusToCRF_ADDCRF.cs",
+              "RelativeToolTip": "Crf_Track\\Migrations\\20250207060838_AddStatusToCRF_ADDCRF.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAIBZwAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-07T06:08:38.492Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "20250204064750_Initialcreate.cs",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Migrations\\20250204064750_Initialcreate.cs",
+              "RelativeDocumentMoniker": "Crf_Track\\Migrations\\20250204064750_Initialcreate.cs",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Migrations\\20250204064750_Initialcreate.cs",
+              "RelativeToolTip": "Crf_Track\\Migrations\\20250204064750_Initialcreate.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-04T06:47:50.772Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "20250131042348_AddDepartmentToCRF_MASTER.cs",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Migrations\\20250131042348_AddDepartmentToCRF_MASTER.cs",
+              "RelativeDocumentMoniker": "Crf_Track\\Migrations\\20250131042348_AddDepartmentToCRF_MASTER.cs",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Migrations\\20250131042348_AddDepartmentToCRF_MASTER.cs",
+              "RelativeToolTip": "Crf_Track\\Migrations\\20250131042348_AddDepartmentToCRF_MASTER.cs",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-31T04:23:49.189Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "SQLQuery1.sql",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\SQLQuery1.sql",
+              "RelativeDocumentMoniker": "SQLQuery1.sql",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\SQLQuery1.sql",
+              "RelativeToolTip": "SQLQuery1.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2025-01-29T10:51:46.204Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "20250129103050_UpdateUserLoginPage.cs",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Migrations\\20250129103050_UpdateUserLoginPage.cs",
+              "RelativeDocumentMoniker": "Crf_Track\\Migrations\\20250129103050_UpdateUserLoginPage.cs",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Migrations\\20250129103050_UpdateUserLoginPage.cs",
+              "RelativeToolTip": "Crf_Track\\Migrations\\20250129103050_UpdateUserLoginPage.cs",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-29T10:30:50.568Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "20250129094722_InitialCreate.cs",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Migrations\\20250129094722_InitialCreate.cs",
+              "RelativeDocumentMoniker": "Crf_Track\\Migrations\\20250129094722_InitialCreate.cs",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Migrations\\20250129094722_InitialCreate.cs",
+              "RelativeToolTip": "Crf_Track\\Migrations\\20250129094722_InitialCreate.cs",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-29T09:47:23.237Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "Privacy.cshtml",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\Home\\Privacy.cshtml",
+              "RelativeDocumentMoniker": "Crf_Track\\Views\\Home\\Privacy.cshtml",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\Views\\Home\\Privacy.cshtml",
+              "RelativeToolTip": "Crf_Track\\Views\\Home\\Privacy.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAUAAAANAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-12-13T05:28:36.614Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "site.css",
+              "DocumentMoniker": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "Crf_Track\\wwwroot\\css\\site.css",
+              "ToolTip": "C:\\Users\\155560\\source\\repos\\Crf_Track\\Crf_Track\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "Crf_Track\\wwwroot\\css\\site.css",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAkAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-01-11T06:13:32.554Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

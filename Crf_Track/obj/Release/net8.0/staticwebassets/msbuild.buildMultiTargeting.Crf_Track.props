@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\Crf_Track.props" />
+</Project>

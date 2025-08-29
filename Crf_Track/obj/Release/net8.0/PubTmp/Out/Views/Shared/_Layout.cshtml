@@ -1,0 +1,217 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    var userRole = HttpContextAccessor.HttpContext.Session.GetString("UserRole") ?? "Guest";
+    var userName = HttpContextAccessor.HttpContext.Session.GetString("UserName");
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - CRF Tracking</title>
+    <link href="~/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/custom.css" asp-append-version="true" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            height: 100%;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        .sidebar {
+            background-color: #f5f5f5;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 200px;
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+            padding-top: 20px;
+            text-align: center;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+            .sidebar img {
+                max-width: 180px;
+                display: block;
+                margin: 0 auto;
+            }
+
+            .sidebar ul {
+                padding: 0;
+                list-style: none;
+                flex: 1;
+            }
+
+            .sidebar li {
+                margin: 15px 0;
+            }
+
+            .sidebar a {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-decoration: none;
+                color: #495057;
+                padding: 10px 0;
+                font-size: 16px;
+                transition: color 0.3s;
+            }
+
+                .sidebar a i {
+                    font-size: 20px;
+                    margin-right: 10px;
+                }
+
+                .sidebar a:hover {
+                    color: #ffc107;
+                }
+
+        .content {
+            margin-left: 200px;
+            padding: 20px;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .container {
+            padding-top: 20px;
+        }
+
+        .user-info {
+            padding: 15px;
+            border-top: 1px solid #ddd;
+            margin-top: auto;
+            background-color: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .user-icon {
+            background-color: #495057;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-name {
+            color: #495057;
+            font-size: 14px;
+            font-weight: 500;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <img src="~/images/logo.png" alt="Logo" />
+        <ul>
+            <li>
+                <a asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="fas fa-home"></i> <span>Home</span>
+                </a>
+            </li>
+            @* Hide Add CRF option for Admin *@
+            @if (userRole.Trim().ToUpper() != "ADMIN")
+            {
+                <li>
+                    <a asp-area="" asp-controller="CRF" asp-action="AddCRF">
+                        <i class="fas fa-plus-circle"></i> <span>Add CRF</span>
+                    </a>
+                </li>
+            }
+            <li>
+                <a asp-area="" asp-controller="CRF" asp-action="Status">
+                    <i class="fas fa-tasks"></i> <span>Status</span>
+                </a>
+            </li>
+            @if (!new[] { "CTO", "CEO", "IT COORDINATOR" }.Contains(userRole.Trim().ToUpper()))
+            {
+                <li>
+                    <a asp-area="" asp-controller="CRF" asp-action="TrackCRF">
+                        <i class="fas fa-search"></i> <span>Track CRF</span>
+                    </a>
+                </li>
+            }
+            @* For Admin, show Add User and User List *@
+            @if (userRole.Trim().ToUpper() == "ADMIN")
+            {
+                <li>
+                    <a asp-area="" asp-controller="Account" asp-action="AddUser">
+                        <i class="fas fa-user-plus"></i> <span>Add User</span>
+                    </a>
+                </li>
+                <li>
+                    <a asp-area="" asp-controller="Account" asp-action="UserList">
+                        <i class="fas fa-users"></i> <span>User List</span>
+                    </a>
+                </li>
+            }
+            @if (userRole.Trim().ToUpper() == "IT COORDINATOR" ||
+            userRole.Trim().ToUpper() == "CTO" ||
+            userRole.Trim().ToUpper() == "CEO")
+            {
+                <li>
+                    <a asp-area="" asp-controller="CRF" asp-action="Approval">
+                        <i class="fas fa-check-circle"></i> <span>Approval</span>
+                    </a>
+                </li>
+            }
+            @if (userRole.Trim().ToUpper() == "TECH LEAD")
+            {
+                <li>
+                    <a asp-area="" asp-controller="CRF" asp-action="AssignList">
+                        <i class="fas fa-user-tag"></i> <span>Assign</span>
+                    </a>
+                </li>
+            }
+            <li>
+                <a asp-area="" asp-controller="CRF" asp-action="CRFReport">
+                    <i class="fas fa-chart-bar"></i> <span>Report</span>
+                </a>
+            </li>
+            <li>
+                <a class="text-danger fw-bold" asp-area="" asp-controller="Account" asp-action="Logout">
+                    <i class="fas fa-sign-out-alt"></i> <span>Logout</span>
+                </a>
+            </li>
+        </ul>
+        <div class="user-info" onclick="location.href='@Url.Action("Profile", "Account")'">
+            <div class="user-icon">
+                <i class="fas fa-user"></i>
+            </div>
+            @if (!string.IsNullOrEmpty(userName))
+            {
+                <p class="user-name">@userName</p>
+            }
+            else
+            {
+                <p class="user-name">Guest</p>
+            }
+        </div>
+    </div>
+    <div class="content">
+        <div class="container">
+            @RenderBody()
+        </div>
+    </div>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

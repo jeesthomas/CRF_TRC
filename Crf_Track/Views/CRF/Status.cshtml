@@ -1,0 +1,463 @@
+﻿@model IEnumerable<Crf_Track.Models.CRF_ADDCRF>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Status Dashboard";
+}
+<div class="dashboard-container">
+    <div class="header-section">
+        <!-- Stats Container -->
+        <div class="stats-container">
+            <!-- Total CRFs: Clicking shows all cards -->
+            <div class="stat-card" data-filter="all">
+                <div class="stat-icon">📊</div>
+                <div class="stat-info">
+                    <span class="stat-value">@Model.Count()</span>
+                    <span class="stat-label">Total CRFs</span>
+                </div>
+            </div>
+            <!-- Completed -->
+            <div class="stat-card" data-filter="completed">
+                <div class="stat-icon">✅</div>
+                <div class="stat-info">
+                    <span class="stat-value">@Model.Count(x => (x.CrfDevStatus ?? "").Equals("Completed", System.StringComparison.OrdinalIgnoreCase))</span>
+                    <span class="stat-label">Completed</span>
+                </div>
+            </div>
+            <!-- Rejected (any rejection by ITC, CTO, or CEO) -->
+            <div class="stat-card" data-filter="rejected">
+                <div class="stat-icon">❌</div>
+                <div class="stat-info">
+                    <span class="stat-value">
+                        @Model.Count(x =>
+                            (x.CrfItcStatus ?? "").Equals("Rejected", System.StringComparison.OrdinalIgnoreCase) ||
+                            (x.CrfCtoStatus ?? "").Equals("Rejected", System.StringComparison.OrdinalIgnoreCase) ||
+                            (x.CrfCeoStatus ?? "").Equals("Rejected", System.StringComparison.OrdinalIgnoreCase))
+                    </span>
+                    <span class="stat-label">Rejected</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="search-section">
+        <div class="search-wrapper">
+            <i class="search-icon">🔍</i>
+            <input type="text" id="searchInput" class="search-input" placeholder="Search by CRF ID..." />
+        </div>
+    </div>
+
+    <div class="crf-grid" id="crfContainer">
+        @if (Model != null && Model.Any())
+        {
+            foreach (var crf in Model)
+            {
+                <!-- Each card now carries extra data attributes for rejected statuses -->
+                <div class="crf-card" 
+                     data-crfid="@crf.CrfId" 
+                     data-status="@((crf.CrfDevStatus ?? "").Replace(" ", "").ToLower())"
+                     data-rejected-itc="@((crf.CrfItcStatus ?? "").Replace(" ", "").ToLower())"
+                     data-rejected-cto="@((crf.CrfCtoStatus ?? "").Replace(" ", "").ToLower())"
+                     data-rejected-ceo="@((crf.CrfCeoStatus ?? "").Replace(" ", "").ToLower())">
+                    <div class="crf-card-content">
+                        <div class="crf-header">
+                            <span class="crf-id">CRF #@crf.CrfId</span>
+                            <span class="status-badge @GetStatusClass(crf.CrfDevStatus)">
+                                @crf.CrfDevStatus
+                            </span>
+                        </div>
+                        <div class="crf-body">
+                            <div class="info-row">
+                                <i class="info-icon">👤</i>
+                                <span class="info-label">Name:</span>
+                                <span class="info-value">@crf.CrfName</span>
+                            </div>
+                            <div class="info-row">
+                                <i class="info-icon">🏢</i>
+                                <span class="info-label">Department:</span>
+                                <span class="info-value">@crf.CrfDepartment</span>
+                            </div>
+                            <div class="info-row">
+                                <i class="info-icon">📅</i>
+                                <span class="info-label">Requested:</span>
+                                <span class="info-value">@crf.CrfRequestedDate.ToShortDateString()</span>
+                            </div>
+                            <div class="info-row">
+                                <i class="info-icon">🎯</i>
+                                <span class="info-label">Target:</span>
+                                <span class="info-value">@crf.CrfTargetDate.ToShortDateString()</span>
+                            </div>
+                        </div>
+                        <div class="crf-footer">
+                            <a href="@Url.Action("Details", "CRF", new { id = crf.CrfId })" class="view-details-btn">
+                                View Details
+                                <span class="arrow">→</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="no-data-container">
+                <svg class="no-data-svg" viewBox="0 0 200 200">
+                    <circle cx="100" cy="100" r="80" fill="none" stroke="#ffd700" stroke-width="4" class="pulse"/>
+                    <text x="100" y="105" text-anchor="middle" fill="#666">No CRFs Found</text>
+                </svg>
+                <p class="no-data-text">No CRF records are currently available</p>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+/* Dashboard Container */
+.dashboard-container {
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Header Section */
+.header-section {
+    margin-bottom: 2rem;
+}
+
+/* Stats Container */
+.stats-container {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    animation: slideIn 0.5s ease-out;
+    cursor: pointer;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    font-size: 2rem;
+}
+
+.stat-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Search Section */
+.search-section {
+    margin-bottom: 2rem;
+}
+
+.search-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+}
+
+.search-input {
+    width: 100%;
+    padding: 1rem 1rem 1rem 3rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    border-color: #ffd700;
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.3);
+    outline: none;
+}
+
+/* CRF Grid */
+.crf-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.crf-card {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.crf-card-content {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.crf-card-content:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.crf-header {
+    padding: 1rem;
+    background: #f8f9fa;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.crf-id {
+    font-weight: 700;
+    color: #e74c3c;
+}
+
+.status-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-inprogress {
+    background: #cce5ff;
+    color: #004085;
+}
+
+.status-completed {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-rejected {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.crf-body {
+    padding: 1rem;
+}
+
+.info-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    gap: 0.5rem;
+}
+
+.info-icon {
+    width: 24px;
+    text-align: center;
+}
+
+.info-label {
+    font-weight: 600;
+    color: #666;
+    width: 100px;
+}
+
+.info-value {
+    color: #2c3e50;
+}
+
+.crf-footer {
+    padding: 1rem;
+    border-top: 1px solid #eee;
+    text-align: right;
+}
+
+.view-details-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: #ffd700;
+    color: #000;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.view-details-btn:hover {
+    background: #ffed4a;
+    transform: translateX(5px);
+}
+
+.arrow {
+    transition: transform 0.3s ease;
+}
+
+.view-details-btn:hover .arrow {
+    transform: translateX(5px);
+}
+
+@@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.no-data-container {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem;
+}
+
+.no-data-svg {
+    width: 200px;
+    height: 200px;
+    margin-bottom: 1rem;
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+.no-data-text {
+    color: #666;
+    font-size: 1.2rem;
+}
+
+@@media (max-width: 768px) {
+    .stats-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .crf-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<script>
+let activeFilter = "all";
+
+function filterCards() {
+    const searchQuery = document.getElementById("searchInput").value.toLowerCase();
+    const cards = document.querySelectorAll(".crf-card");
+    let hasVisibleCards = false;
+    
+    cards.forEach(card => {
+        const crfId = card.getAttribute("data-crfid").toLowerCase();
+        const devStatus = card.getAttribute("data-status");
+        const rejectedItc = card.getAttribute("data-rejected-itc");
+        const rejectedCto = card.getAttribute("data-rejected-cto");
+        const rejectedCeo = card.getAttribute("data-rejected-ceo");
+        const searchMatches = crfId.includes(searchQuery);
+        let filterMatches = false;
+        
+        // Determine filterMatches based on activeFilter
+        if(activeFilter === "all") {
+            filterMatches = true;
+        } else if(activeFilter === "completed") {
+            filterMatches = (devStatus === "completed");
+        } else if(activeFilter === "rejected") {
+            // Show card if any rejection status is "rejected"
+            filterMatches = (rejectedItc === "rejected" || rejectedCto === "rejected" || rejectedCeo === "rejected");
+        }
+        
+        if (searchMatches && filterMatches) {
+            card.style.display = "block";
+            hasVisibleCards = true;
+        } else {
+            card.style.display = "none";
+        }
+    });
+    
+    const noDataContainer = document.querySelector(".no-data-container");
+    if (noDataContainer) {
+        noDataContainer.style.display = hasVisibleCards ? "none" : "block";
+    }
+}
+
+document.getElementById("searchInput").addEventListener("keyup", filterCards);
+
+document.querySelectorAll('.stat-card').forEach(card => {
+    card.addEventListener('click', () => {
+        activeFilter = card.getAttribute("data-filter");
+        filterCards();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+});
+</script>
+
+@functions {
+    public string GetStatusClass(string status)
+    {
+        return status?.ToLower() switch
+        {
+            "pending" => "status-pending",
+            "in progress" => "status-inprogress",
+            "completed" => "status-completed",
+            "rejected" => "status-rejected",
+            _ => "status-pending"
+        };
+    }
+}

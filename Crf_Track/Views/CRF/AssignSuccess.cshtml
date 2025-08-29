@@ -1,0 +1,42 @@
+﻿@model Crf_Track.Models.AssignmentViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Assignment Successful";
+}
+
+<div class="container text-center mt-5">
+    <div id="successOverlay" class="success-overlay">
+        <i class="fas fa-check-circle"></i>
+        <h3>CRF assigned successfully!</h3>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // After 2 seconds, redirect to the Home page
+        setTimeout(function () {
+            window.location.href = '@Url.Action("Index", "Home")';
+        }, 2000);
+    </script>
+}
+
+<style>
+    .success-overlay {
+        position: fixed;
+        top: 40%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: rgba(40, 167, 69, 0.9);
+        color: white;
+        padding: 30px;
+        border-radius: 10px;
+        text-align: center;
+        font-size: 1.2rem;
+        z-index: 9999;
+    }
+
+        .success-overlay i {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+</style>

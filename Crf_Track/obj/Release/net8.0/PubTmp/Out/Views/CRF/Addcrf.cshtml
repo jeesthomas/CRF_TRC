@@ -1,0 +1,163 @@
+﻿@model Crf_Track.Models.CRF_ADDCRF
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Add CRF";
+}
+
+<div class="card-body">
+    <!-- Updated Heading -->
+    <h5 class="text-center" style="color: #495057; font-weight: bold; font-family: 'Arial', sans-serif; font-size: 2.5rem; letter-spacing: 1px; text-transform: uppercase; text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1); margin-bottom: 20px;">
+        ADD CRF
+    </h5>
+
+    @Html.AntiForgeryToken()
+
+    <!-- Form for Adding CRF -->
+    <form asp-action="Addcrf" method="post">
+        <!-- CRF Name -->
+        <div class="mb-4">
+            <label class="form-label">CRF Name</label>
+            <input asp-for="CrfName" class="form-control form-control-lg custom-input" placeholder="Enter CRF Name" required />
+            <span class="text-danger" asp-validation-for="CrfName"></span>
+        </div>
+
+        <!-- Department -->
+        <div class="mb-4">
+            <label class="form-label">Department</label>
+            <input asp-for="CrfDepartment" class="form-control form-control-lg custom-input" placeholder="Enter Department" required />
+            <span class="text-danger" asp-validation-for="CrfDepartment"></span>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-4">
+            <label class="form-label">Description</label>
+            <textarea asp-for="CrfDescription" class="form-control form-control-lg custom-input" rows="5" placeholder="Enter CRF Description" required></textarea>
+            <span class="text-danger" asp-validation-for="CrfDescription"></span>
+        </div>
+
+        <!-- Requested Date -->
+        <div class="mb-4">
+            <label class="form-label">Requested Date</label>
+            <input asp-for="CrfRequestedDate" type="date" class="form-control form-control-lg custom-input"
+                   id="requestedDate" value="@DateTime.Now.ToString("yyyy-MM-dd")" required readonly />
+            <span class="text-danger" asp-validation-for="CrfRequestedDate"></span>
+        </div>
+
+        <!-- Target Date -->
+        <div class="mb-4">
+            <label class="form-label">Target Date</label>
+            <input asp-for="CrfTargetDate" type="date" class="form-control form-control-lg custom-input"
+                   id="targetDate" required />
+            <span class="text-danger" id="targetDateError" style="display:none"></span>
+            <span class="text-danger" asp-validation-for="CrfTargetDate"></span>
+        </div>
+
+        <!-- Last Date -->
+        <div class="mb-4">
+            <label class="form-label">Last Date</label>
+            <input asp-for="CrfLastDate" type="date" class="form-control form-control-lg custom-input"
+                   id="lastDate" required />
+            <span class="text-danger" id="lastDateError" style="display:none"></span>
+            <span class="text-danger" asp-validation-for="CrfLastDate"></span>
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-warning btn-lg px-4 py-2 custom-btn">Submit</button>
+
+            <!-- Cancel Button -->
+            <a asp-controller="Home" asp-action="Index" class="btn btn-danger btn-lg px-4 py-2 custom-btn">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<!-- JavaScript for Date Validation -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Set today's date as default for Requested Date
+        let today = new Date().toISOString().split('T')[0];
+        let requestedDateInput = document.getElementById("requestedDate");
+        requestedDateInput.value = today;
+
+        // Get Target and Last Date input elements and their error message spans
+        let targetDateInput = document.getElementById("targetDate");
+        let lastDateInput = document.getElementById("lastDate");
+        let targetDateError = document.getElementById("targetDateError");
+        let lastDateError = document.getElementById("lastDateError");
+
+        // Function to update the min attribute for Target and Last Date
+        function updateMinDates() {
+            let requestedDate = requestedDateInput.value;
+            targetDateInput.min = requestedDate;
+            lastDateInput.min = requestedDate;
+        }
+
+        // Set the initial min values based on today's date
+        updateMinDates();
+
+        // Even though the Requested Date is read-only, update min values if it ever changes
+        requestedDateInput.addEventListener("change", updateMinDates);
+
+        // Function to validate date input and show error if invalid
+        function validateDate(input, errorElement) {
+            if (input.value && input.value < requestedDateInput.value) {
+                input.classList.add("is-invalid");
+                errorElement.style.display = "block";
+                errorElement.innerText = "The selected date cannot be earlier than the requested date.";
+            } else {
+                input.classList.remove("is-invalid");
+                errorElement.style.display = "none";
+                errorElement.innerText = "";
+            }
+        }
+
+        // Validate on change for Target and Last Date inputs
+        targetDateInput.addEventListener("change", function () {
+            validateDate(targetDateInput, targetDateError);
+        });
+
+        lastDateInput.addEventListener("change", function () {
+            validateDate(lastDateInput, lastDateError);
+        });
+    });
+</script>
+
+<!-- Custom Styling -->
+<style>
+    body {
+        transform: scale(0.98);
+        transform-origin: top center;
+    }
+
+    .custom-input {
+        border: 1px solid #ccc;
+        color: #495057;
+        transition: border 0.3s ease;
+    }
+
+        .custom-input:hover {
+            border-color: #fbc02d;
+            box-shadow: 0 0 5px rgba(251, 192, 45, 0.7);
+        }
+
+        .custom-input:focus {
+            border-color: #fbc02d;
+            box-shadow: 0 0 5px rgba(251, 192, 45, 0.7);
+        }
+
+    .custom-btn {
+        font-weight: bold;
+        border-radius: 5px;
+    }
+
+    .btn-danger {
+        background-color: #f44336 !important;
+        border-color: #f44336;
+    }
+
+        .btn-danger:hover {
+            background-color: #e53935 !important;
+            border-color: #e53935;
+        }
+</style>

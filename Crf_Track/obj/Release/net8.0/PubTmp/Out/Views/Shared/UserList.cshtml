@@ -1,0 +1,254 @@
+﻿@model IEnumerable<Crf_Track.Models.CRF_USERLOGIN>
+@{
+    ViewData["Title"] = "User List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* Remove default blue selection color for all areas */
+    ::selection {
+        background: transparent !important;
+    }
+
+    ::-moz-selection {
+        background: transparent !important;
+    }
+
+    .custom-card {
+        transition: all 0.3s ease;
+        border: none;
+    }
+
+        .custom-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+    .btn-custom-yellow {
+        background-color: #FFD700;
+        border-color: #FFD700;
+        color: #000;
+        transition: all 0.3s ease;
+    }
+
+        .btn-custom-yellow:hover {
+            background-color: #FFC107;
+            border-color: #FFC107;
+            transform: translateY(-2px);
+        }
+
+    .btn-custom-red {
+        background-color: #FF4444;
+        border-color: #FF4444;
+        color: white;
+        transition: all 0.3s ease;
+    }
+
+        .btn-custom-red:hover {
+            background-color: #CC0000;
+            border-color: #CC0000;
+            transform: translateY(-2px);
+        }
+
+    .table-hover tbody tr {
+        transition: all 0.3s ease;
+    }
+
+        .table-hover tbody tr:hover {
+            background-color: #FFF5F5;
+            transform: scale(1.01);
+        }
+
+    .custom-badge {
+        background: linear-gradient(45deg, #FF4444, #FF8C00);
+        color: white;
+        padding: 0.5em 1em;
+        border-radius: 20px;
+    }
+
+    .page-header {
+        background: linear-gradient(45deg, #FF4444, #FFD700);
+        padding: 2rem;
+        border-radius: 15px;
+        margin-bottom: 2rem;
+        color: white;
+    }
+</style>
+
+<div class="container py-4">
+    <!-- Header Section -->
+    <div class="page-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h2 class="mb-0">User Management</h2>
+                <p class="mb-0 opacity-75">View and manage system users</p>
+            </div>
+            <a href="@Url.Action("AddUser", "Account")" class="btn btn-custom-yellow">
+                <i class="fas fa-plus-circle me-2"></i>Add New User
+            </a>
+        </div>
+    </div>
+
+    <!-- Search Section -->
+    <div class="card custom-card mb-4">
+        <div class="card-body">
+            <form asp-action="SearchUser" method="get" class="row g-3 align-items-center">
+                <div class="col-md-4">
+                    <div class="input-group">
+                        <span class="input-group-text bg-light">
+                            <i class="fas fa-search text-danger"></i>
+                        </span>
+                        <input type="text"
+                               name="empCode"
+                               id="empCode"
+                               class="form-control border-danger"
+                               placeholder="Search by Employee Code..."
+                               value="@ViewBag.CurrentFilter" />
+                    </div>
+                </div>
+                <div class="col-auto">
+                    <a asp-action="UserList" class="btn btn-outline-danger">
+                        <i class="fas fa-undo me-2"></i>Reset
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Table Section -->
+    <div class="card custom-card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr class="bg-light">
+                            <th class="border-0">Employee Code</th>
+                            <th class="border-0">Employee Name</th>
+                            <th class="border-0">Role</th>
+                            <th class="border-0 text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            @foreach (var user in Model)
+                            {
+                                <tr class="animate__animated animate__fadeIn">
+                                    <td>
+                                        <span class="fw-bold text-danger">@user.EmpCode</span>
+                                    </td>
+                                    <td>@user.EmpName</td>
+                                    <td>
+                                        <span class="custom-badge">@user.EmpRole</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <form asp-action="DeleteUser"
+                                              method="post"
+                                              style="display:inline"
+                                              onsubmit="return confirmDelete(event);">
+                                            <input type="hidden" name="id" value="@user.EmpCode" />
+                                            <button type="submit" class="btn btn-custom-red btn-sm">
+                                                <i class="fas fa-trash me-2"></i>Delete
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center py-5">
+                                    <div class="text-muted">
+                                        <i class="fas fa-search fa-3x mb-3 text-danger"></i>
+                                        <p>No users found</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Enhanced delete confirmation using SweetAlert2 with AJAX
+            window.confirmDelete = function (event) {
+                event.preventDefault();
+                var form = event.target;
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "Are you sure you want to remove access for this employee?",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#FF4444',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Yes, remove it!',
+                    cancelButtonText: 'No, keep it'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // Use AJAX to submit the form
+                        $.ajax({
+                            url: form.action,
+                            type: form.method,
+                            data: $(form).serialize(),
+                            success: function (response) {
+                                if (response.success) {
+                                    // Show tick mark animation after success
+                                    Swal.fire({
+                                        title: 'Deleted!',
+                                        html: '<i class="fas fa-check-circle fa-3x text-success"></i>',
+                                        timer: 1500,
+                                        showConfirmButton: false,
+                                        willClose: () => {
+                                            // Remove the deleted row with a fade out effect
+                                            $(form).closest('tr').fadeOut(500, function () {
+                                                $(this).remove();
+                                            });
+                                        }
+                                    });
+                                } else {
+                                    Swal.fire({
+                                        title: 'Error!',
+                                        text: response.message,
+                                        icon: 'error',
+                                        timer: 2000,
+                                        showConfirmButton: false
+                                    });
+                                }
+                            },
+                            error: function () {
+                                Swal.fire({
+                                    title: 'Error!',
+                                    text: 'An error occurred. Please try again.',
+                                    icon: 'error',
+                                    timer: 2000,
+                                    showConfirmButton: false
+                                });
+                            }
+                        });
+                    }
+                });
+                return false;
+            };
+
+            // Debounced search for Employee Code
+            var debounceTimer;
+            $('#empCode').on('input', function () {
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(() => {
+                    $(this).closest('form').submit();
+                }, 500);
+            });
+
+            // Smooth fade-in animation for table rows
+            $('tbody tr').each(function (index) {
+                $(this).css('animation-delay', (index * 0.1) + 's');
+            });
+        });
+    </script>
+}

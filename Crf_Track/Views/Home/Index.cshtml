@@ -1,0 +1,178 @@
+﻿@{
+    ViewData["Title"] = "CRF Dashboard";
+}
+
+    
+<style>
+    .dashboard-card {
+        border: none;
+        border-radius: 15px;
+        transition: all 0.3s ease;
+        overflow: hidden;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+    .card-header {
+        font-weight: 500;
+        padding: 1.25rem;
+        border: none;
+        font-size: 1.1rem;
+    }
+
+    .card-body {
+        padding: 1.5rem;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 600;
+        margin: 0;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: slideUp 0.6s ease forwards;
+    }
+
+    .stat-icon {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        opacity: 0;
+        animation: fadeIn 0.6s ease forwards;
+    }
+
+    @@keyframes slideUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@keyframes fadeIn {
+        to {
+            opacity: 1;
+        }
+    }
+
+    .dashboard-container {
+        animation: fadeIn 0.8s ease;
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+        opacity: 0.9;
+        margin-top: 0.5rem;
+    }
+
+    .gradient-primary {
+        background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+    }
+
+    .gradient-success {
+        background: linear-gradient(135deg, #1cc88a 0%, #13855c 100%);
+    }
+
+    .gradient-danger {
+        background: linear-gradient(135deg, #e74a3b 0%, #be2617 100%);
+    }
+
+    .gradient-warning {
+        background: linear-gradient(135deg, #f6c23e 0%, #dda20a 100%);
+    }
+
+    .gradient-info {
+        background: linear-gradient(135deg, #36b9cc 0%, #258391 100%);
+    }
+</style>
+
+<div class="container mt-5 dashboard-container">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="text-dark mb-4" style="font-weight: 600;">CRF Overview</h2>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- TOTAL CRFs Card (clickable) -->
+        <div class="col-md-4 mb-4" style="animation-delay: 0.1s">
+            <a href="@Url.Action("Status", "CRF")" style="text-decoration: none; color: inherit; cursor: pointer;">
+                <div class="card dashboard-card text-white gradient-primary">
+                    <div class="card-body">
+                        <i class="fas fa-file-alt stat-icon"></i>
+                        <h3 class="stat-number">@ViewBag.TotalCRFs</h3>
+                        <div class="stat-label">TOTAL CRFs</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- APPROVED CRFs Card (clickable with filter parameter) -->
+        <div class="col-md-4 mb-4" style="animation-delay: 0.2s">
+            <a href="@Url.Action("Status", "CRF", new { crfCeoStatus = "Approved" })" style="text-decoration: none; color: inherit; cursor: pointer;">
+                <div class="card dashboard-card text-white gradient-success">
+                    <div class="card-body">
+                        <i class="fas fa-check-circle stat-icon"></i>
+                        <h3 class="stat-number">@ViewBag.ApprovedCRFs</h3>
+                        <div class="stat-label">APPROVED CRFs</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 mb-4" style="animation-delay: 0.3s">
+            <div class="card dashboard-card text-white gradient-danger">
+                <div class="card-body">
+                    <i class="fas fa-times-circle stat-icon"></i>
+                    <h3 class="stat-number">@ViewBag.RejectedCRFs</h3>
+                    <div class="stat-label">REJECTED CRFs</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-4" style="animation-delay: 0.4s">
+            <div class="card dashboard-card text-white gradient-warning">
+                <div class="card-body">
+                    <i class="fas fa-clock stat-icon"></i>
+                    <h3 class="stat-number">@ViewBag.PendingCRFs</h3>
+                    <div class="stat-label">PENDING APPROVAL</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4" style="animation-delay: 0.5s">
+            <div class="card dashboard-card text-white gradient-info">
+                <div class="card-body">
+                    <i class="fas fa-flag-checkered stat-icon"></i>
+                    <h3 class="stat-number">@ViewBag.CompletedCRFs</h3>
+                    <div class="stat-label">COMPLETED CRFs</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    @if (ViewBag.ErrorMessage != null)
+    {
+        <div class="alert alert-danger mt-4 dashboard-card">
+            @ViewBag.ErrorMessage
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script src="https://kit.fontawesome.com/your-font-awesome-kit.js"></script>
+    <script>
+        // Add stagger effect to cards
+        document.addEventListener('DOMContentLoaded', function () {
+            const cards = document.querySelectorAll('.dashboard-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+}

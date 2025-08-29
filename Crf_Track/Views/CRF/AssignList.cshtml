@@ -1,0 +1,70 @@
+﻿@model IEnumerable<Crf_Track.Models.CRF_ADDCRF>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Available CRFs for Assignment";
+}
+
+<!-- Add Google Font link in the head section or just before the container -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+
+<div class="container">
+    <h2 class="mb-4 text-center fw-bold" style="font-family: 'Poppins', sans-serif;">Assign CRFs to Developers</h2> <!-- Centered and bolded title with a better font -->
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            No CRFs are currently available for assignment.
+        </div>
+    }
+
+    <div class="row">
+        @foreach (var crf in Model)
+        {
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-warning text-white text-center">
+                        <h5 class="card-title mb-0 fw-bold" style="font-family: 'Poppins', sans-serif;">
+                            <i class="fas fa-file-alt me-2"></i>
+                            CRF #@crf.CrfId - @crf.CrfName
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3 text-center">
+                            <strong><i class="fas fa-info-circle me-2"></i>Description:</strong>
+                            <p class="mt-1" style="font-family: 'Poppins', sans-serif;">@crf.CrfDescription</p>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6 text-center">
+                                <strong><i class="fas fa-building me-2"></i>Department:</strong>
+                                <p class="mt-1" style="font-family: 'Poppins', sans-serif;">@crf.CrfDepartment</p>
+                            </div>
+                            <div class="col-md-6 text-center">
+                                <strong><i class="fas fa-calendar me-2"></i>Target Date:</strong>
+                                <p class="mt-1" style="font-family: 'Poppins', sans-serif;">@crf.CrfTargetDate.ToShortDateString()</p>
+                            </div>
+                        </div>
+
+                        <form asp-action="AssignDeveloper" method="post" class="mt-3 text-center">
+                            <input type="hidden" name="crfId" value="@crf.CrfId" />
+                            <div class="form-group">
+                                <label class="form-label fw-bold" style="font-family: 'Poppins', sans-serif;">
+                                    <i class="fas fa-user-plus me-2"></i>Assign Developer:
+                                </label>
+                                <select name="developerId" class="form-select" required>
+                                    <option value="">Select Developer</option>
+                                    @foreach (var dev in ViewBag.Developers)
+                                    {
+                                        <option value="@dev.Value">@dev.Text</option>
+                                    }
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-danger mt-3">
+                                <i class="fas fa-user-plus me-2"></i> Assign Developer
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

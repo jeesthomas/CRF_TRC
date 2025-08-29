@@ -1,0 +1,83 @@
+﻿@model Crf_Track.Models.CRF_USERLOGIN
+
+@{
+    ViewData["Title"] = "Add User";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center">Add New User</h2>
+
+<!-- Card for the Add User Form -->
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <!-- Card structure with a top bar and styling -->
+            <div class="card">
+                <div class="card-header text-white bg-warning text-center">
+                    <h5>Add New User</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="AddUser" method="post">
+                        <!-- EmpCode -->
+                        <div class="mb-3">
+                            <label for="EmpCode" class="form-label">Employee Code</label>
+                            <input type="number" class="form-control border-0 border-bottom border-warning" id="EmpCode" name="EmpCode" required />
+                        </div>
+
+                        <!-- EmpName -->
+                        <div class="mb-3">
+                            <label for="EmpName" class="form-label">Employee Name</label>
+                            <input type="text" class="form-control border-0 border-bottom border-warning" id="EmpName" name="EmpName" required />
+                        </div>
+
+                        <!-- EmpRole -->
+                        <div class="mb-3">
+                            <label for="EmpRole" class="form-label">Role</label>
+                            <input type="text" class="form-control border-0 border-bottom border-warning" id="EmpRole" name="EmpRole" required />
+                        </div>
+
+                        <!-- EmpPassword -->
+                        <div class="mb-3">
+                            <label for="EmpPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control border-0 border-bottom border-warning" id="EmpPassword" name="EmpPassword" required />
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-danger">Add User</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Success or Error Messages -->
+@if (ViewBag.SuccessMessage != null)
+{
+    <div class="alert alert-success mt-3" role="alert">
+        @ViewBag.SuccessMessage
+    </div>
+}
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger mt-3" role="alert">
+        @ViewBag.ErrorMessage
+    </div>
+}
+
+<!-- Custom CSS to remove the default blue outline and enforce yellow focus -->
+<style>
+    /* Remove the default blue outline and apply yellow border when focused */
+    .form-control:focus, .form-select:focus {
+        box-shadow: none; /* Removes any default box shadow */
+        border-color: #ffca28 !important; /* Yellow border on focus */
+    }
+
+    /* Optional: You can also apply a glow effect on focus */
+    .form-control:focus, .form-select:focus {
+        border-color: #ffca28 !important; /* Yellow color */
+        box-shadow: 0 0 5px rgba(255, 193, 7, 0.5); /* Yellow glow */
+    }
+</style>

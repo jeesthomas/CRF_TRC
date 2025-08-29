@@ -1,0 +1,96 @@
+﻿@{
+    ViewData["Title"] = "CRF Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background: white;
+        font-family: 'Poppins', sans-serif;
+        overflow: hidden; /* Prevents scrollbar */
+    }
+
+    .container-custom {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh; /* Full viewport height */
+    }
+
+    .card-custom {
+        background: white;
+        border-radius: 15px;
+        border: 1px solid #ddd;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease-in-out;
+        width: 100%;
+        max-width: 500px; /* Prevents it from being too wide */
+    }
+
+        .card-custom:hover {
+            transform: scale(1.02);
+            box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+    .card-header-custom {
+        background: yellow; /* Changed header color */
+        color: black;
+        font-weight: 600;
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
+        text-align: center;
+        padding: 15px;
+        font-size: 22px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .form-control {
+        border-radius: 30px;
+        padding: 10px 20px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        box-shadow: inset 0px 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .btn-custom {
+        background: red;
+        border: none;
+        border-radius: 30px;
+        padding: 12px 30px;
+        font-size: 18px;
+        font-weight: 600;
+        color: white;
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+        .btn-custom:hover {
+            background: yellow;
+            color: black;
+            transform: scale(1.05);
+            box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.2);
+        }
+</style>
+
+<div class="container container-custom">
+    <div class="card card-custom">
+        <div class="card-header card-header-custom">
+            CRF Report
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="DownloadReport" method="post">
+                <div class="mb-4">
+                    <label for="startDate" class="form-label fw-semibold">Start Date</label>
+                    <input type="date" class="form-control shadow-sm" id="startDate" name="startDate" required />
+                </div>
+                <div class="mb-4">
+                    <label for="endDate" class="form-label fw-semibold">End Date</label>
+                    <input type="date" class="form-control shadow-sm" id="endDate" name="endDate" required />
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="btn btn-custom">Download Report</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,141 @@
+﻿@model Crf_Track.Models.CRF_ADDCRF
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Add CRF";
+}
+
+<div class="content-section my-4 p-4 bg-white rounded shadow-sm">
+    <h5 class="text-center text-dark fw-bold display-6 mb-5">
+        ADD CRF
+    </h5>
+
+    @using (Html.BeginForm("AddCRF", "CRF", FormMethod.Post, new { @class = "needs-validation", novalidate = "novalidate" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="mb-4">
+            <label asp-for="CrfName" class="form-label">CRF Name</label>
+            <input asp-for="CrfName" class="form-control form-control-lg" placeholder="Enter CRF Name" required />
+            <div class="invalid-feedback">
+                @Html.ValidationMessageFor(m => m.CrfName)
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="CrfDepartment" class="form-label">Department</label>
+            <input asp-for="CrfDepartment" class="form-control form-control-lg" placeholder="Enter Department" required />
+            <div class="invalid-feedback">
+                @Html.ValidationMessageFor(m => m.CrfDepartment)
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="CrfDescription" class="form-label">Description</label>
+            <textarea asp-for="CrfDescription" class="form-control form-control-lg" rows="5" placeholder="Enter CRF Description" required></textarea>
+            <div class="invalid-feedback">
+                @Html.ValidationMessageFor(m => m.CrfDescription)
+            </div>
+        </div>
+
+        <div class="row gx-3 mb-4">
+            <div class="col">
+                <label asp-for="CrfRequestedDate" class="form-label">Requested Date</label>
+                <input asp-for="CrfRequestedDate"
+                       type="date"
+                       class="form-control"
+                       id="requestedDate"
+                       required
+                       readonly />
+                <div class="invalid-feedback">
+                    @Html.ValidationMessageFor(m => m.CrfRequestedDate)
+                </div>
+            </div>
+            <div class="col">
+                <label asp-for="CrfTargetDate" class="form-label">Target Date</label>
+                <input asp-for="CrfTargetDate"
+                       type="date"
+                       class="form-control"
+                       id="targetDate"
+                       required />
+                <div class="invalid-feedback" id="targetDateError">
+                    @Html.ValidationMessageFor(m => m.CrfTargetDate)
+                </div>
+            </div>
+            <div class="col">
+                <label asp-for="CrfLastDate" class="form-label">Last Date</label>
+                <input asp-for="CrfLastDate"
+                       type="date"
+                       class="form-control"
+                       id="lastDate"
+                       required />
+                <div class="invalid-feedback" id="lastDateError">
+                    @Html.ValidationMessageFor(m => m.CrfLastDate)
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <button type="submit" class="btn btn-warning btn-lg px-4">
+                Submit
+            </button>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-danger btn-lg px-4">
+                Cancel
+            </a>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const requestedDateInput = document.getElementById("requestedDate");
+            const targetDateInput = document.getElementById("targetDate");
+            const lastDateInput = document.getElementById("lastDate");
+
+            // initialize requested date
+            const today = new Date().toISOString().split('T')[0];
+            requestedDateInput.value = today;
+
+            function setMin() {
+                const min = requestedDateInput.value;
+                targetDateInput.min = min;
+                lastDateInput.min = min;
+            }
+
+            setMin();
+            requestedDateInput.addEventListener("change", setMin);
+
+            // bootstrap validation
+            const form = document.querySelector(".needs-validation");
+            form.addEventListener("submit", function (e) {
+                if (!form.checkValidity()) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+                form.classList.add("was-validated");
+            }, false);
+        })();
+    </script>
+}
+
+<style>
+    /* scoped only to this view */
+    .content-section {
+        animation: fadeInUp 0.5s ease;
+    }
+    @@keyframes fadeInUp {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+</style>

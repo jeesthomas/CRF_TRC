@@ -1,0 +1,419 @@
+﻿@model IEnumerable<Crf_Track.Models.CRF_USERLOGIN>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Profile";
+    var userName = Context.Session.GetString("UserName") ?? "Guest";
+    var userRole = Context.Session.GetString("UserRole") ?? "User";
+}
+
+<!-- Ensure jQuery and SweetAlert2 are loaded -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<style>
+    /* Remove default blue selection color */
+    ::selection {
+        background: transparent !important;
+    }
+
+    ::-moz-selection {
+        background: transparent !important;
+    }
+
+    /* Animations & Transitions */
+    .fade-scale {
+        opacity: 0;
+        transform: scale(0.95);
+        transition: all 0.3s ease;
+    }
+
+        .fade-scale.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+    .slide-up {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+        .slide-up.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    /* Card Styling */
+    .card {
+        border: none;
+        background: linear-gradient(145deg, #ffffff, #f3f3f3);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        border-radius: 16px;
+        transition: all 0.3s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+    /* Password Strength Indicator */
+    .password-strength {
+        height: 6px;
+        border-radius: 3px;
+        margin-top: 10px;
+        transition: all 0.4s ease;
+        background: #e9ecef;
+        overflow: hidden;
+    }
+
+    .strength-bar {
+        height: 100%;
+        width: 0;
+        transition: all 0.4s ease;
+        border-radius: 3px;
+    }
+    /* Requirements Styling */
+    .requirement {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        margin-bottom: 0.5rem;
+    }
+
+        .requirement i {
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+        }
+
+        .requirement.valid {
+            color: #198754;
+            background-color: rgba(25, 135, 84, 0.1);
+        }
+    /* Input Styling */
+    .form-floating > .form-control {
+        border-radius: 12px;
+        border: 2px solid #dee2e6;
+        transition: all 0.3s ease;
+    }
+
+        .form-floating > .form-control:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+        }
+    /* Button Styling */
+    .btn {
+        border-radius: 12px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-primary {
+        background: linear-gradient(45deg, #0d6efd, #0a58ca);
+        border: none;
+    }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(13, 110, 253, 0.3);
+        }
+
+        .btn-primary:disabled {
+            background: linear-gradient(45deg, #6c757d, #5c636a);
+            opacity: 0.7;
+        }
+    /* Info Card Styling */
+    .info-card {
+        background: rgba(248, 249, 250, 0.8);
+        backdrop-filter: blur(10px);
+        border-radius: 12px;
+        padding: 1.5rem;
+        transition: all 0.3s ease;
+    }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+    /* Password Toggle Button */
+    .password-toggle {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: #6c757d;
+        transition: all 0.3s ease;
+        padding: 5px;
+        border-radius: 50%;
+    }
+
+        .password-toggle:hover {
+            background-color: rgba(108, 117, 125, 0.1);
+            color: #0d6efd;
+        }
+    /* Alerts Animation */
+    .alert {
+        border: none;
+        border-radius: 12px;
+        animation: slideIn 0.5s ease forwards;
+    }
+
+    @@keyframes slideIn {
+        from {
+            transform: translateY(-20px);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="card fade-scale show">
+        <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="slide-up show">
+                    <h3 class="card-title mb-1">Profile Details</h3>
+                    <p class="text-muted mb-0">Manage your account information</p>
+                </div>
+                <button class="btn btn-outline-primary shadow-sm slide-up show" onclick="togglePasswordForm()">
+                    <i class="fas fa-key me-2"></i>Change Password
+                </button>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="info-card slide-up show">
+                        <label class="text-muted small mb-2">USERNAME</label>
+                        <p class="h5 mb-0">@userName</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-card slide-up show">
+                        <label class="text-muted small mb-2">ROLE</label>
+                        <p class="h5 mb-0">@userRole</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Password Change Section -->
+            <div id="passwordChangeSection" class="mt-4 pt-4 border-top fade-scale" style="display: none;">
+                <h4 class="mb-4">Change Password</h4>
+                <form id="changePasswordForm" class="needs-validation" novalidate>
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <div class="password-input-wrapper position-relative">
+                                <div class="form-floating mb-1">
+                                    <input type="password"
+                                           class="form-control"
+                                           id="newPassword"
+                                           placeholder="Enter new password"
+                                           oninput="validatePassword()"
+                                           required>
+                                    <label for="newPassword">New Password</label>
+                                    <button type="button" class="password-toggle" onclick="togglePasswordVisibility('newPassword')">
+                                        <i class="far fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="password-strength">
+                                    <div class="strength-bar" id="passwordStrength"></div>
+                                </div>
+                            </div>
+
+                            <div class="password-requirements mt-3">
+                                <div class="requirement" id="lengthReq">
+                                    <i class="fas fa-check-circle"></i> At least 8 characters
+                                </div>
+                                <div class="requirement" id="upperReq">
+                                    <i class="fas fa-check-circle"></i> One uppercase letter
+                                </div>
+                                <div class="requirement" id="lowerReq">
+                                    <i class="fas fa-check-circle"></i> One lowercase letter
+                                </div>
+                                <div class="requirement" id="numberReq">
+                                    <i class="fas fa-check-circle"></i> One number
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="password-input-wrapper position-relative">
+                                <div class="form-floating">
+                                    <input type="password"
+                                           class="form-control"
+                                           id="confirmPassword"
+                                           placeholder="Confirm new password"
+                                           oninput="validateConfirmPassword()"
+                                           required>
+                                    <label for="confirmPassword">Confirm Password</label>
+                                    <button type="button" class="password-toggle" onclick="togglePasswordVisibility('confirmPassword')">
+                                        <i class="far fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div id="passwordMatch" class="text-danger mt-2" style="display: none;">
+                                    <i class="fas fa-exclamation-circle"></i> Passwords do not match
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 mt-4">
+                            <div class="d-flex gap-2">
+                                <button type="button"
+                                        class="btn btn-primary px-4 py-2"
+                                        onclick="changePassword()"
+                                        id="updatePasswordBtn"
+                                        disabled>
+                                    <i class="fas fa-save me-2"></i>Update Password
+                                </button>
+                                <button type="button"
+                                        class="btn btn-light px-4 py-2"
+                                        onclick="togglePasswordForm()">
+                                    Cancel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <!-- End Password Change Section -->
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Toggle password visibility for given input field
+        function togglePasswordVisibility(inputId) {
+            var input = document.getElementById(inputId);
+            input.type = (input.type === "password") ? "text" : "password";
+        }
+
+        // Reset strength indicator and validation classes
+        function resetValidation() {
+            document.getElementById("passwordStrength").style.width = "0";
+            document.getElementById("newPassword").classList.remove("is-invalid");
+            document.getElementById("confirmPassword").classList.remove("is-invalid");
+            document.getElementById("passwordMatch").style.display = "none";
+        }
+
+        // Enable or disable the update button based on validation
+        function updateSubmitButton() {
+            var btn = document.getElementById("updatePasswordBtn");
+            btn.disabled = !(passwordValid && passwordsMatch);
+        }
+
+        // Global validation flags
+        let passwordValid = false;
+        let passwordsMatch = false;
+
+        // Validate new password and update strength indicator
+        function validatePassword() {
+            const password = document.getElementById("newPassword").value;
+            const strength = document.getElementById("passwordStrength");
+            const lengthValid = password.length >= 8;
+            const upperValid = /[A-Z]/.test(password);
+            const lowerValid = /[a-z]/.test(password);
+            const numberValid = /[0-9]/.test(password);
+
+            // Animate requirements
+            ["length", "upper", "lower", "number"].forEach(req => {
+                var el = document.getElementById(req + "Req");
+                if (eval(req + "Valid")) {
+                    el.classList.add("valid");
+                } else {
+                    el.classList.remove("valid");
+                }
+            });
+
+            // Calculate strength (score out of 4)
+            const strengthScore = [lengthValid, upperValid, lowerValid, numberValid].filter(Boolean).length;
+            const colors = ['#dc3545', '#ffc107', '#28a745', '#198754'];
+            strength.style.width = `${(strengthScore / 4) * 100}%`;
+            strength.style.backgroundColor = colors[strengthScore - 1] || '#e9ecef';
+
+            passwordValid = (lengthValid && upperValid && lowerValid && numberValid);
+            updateSubmitButton();
+            validateConfirmPassword();
+        }
+
+        // Validate that confirmation matches new password
+        function validateConfirmPassword() {
+            const password = document.getElementById("newPassword").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+            const matchFeedback = document.getElementById("passwordMatch");
+
+            passwordsMatch = (password === confirmPassword && confirmPassword !== "");
+            document.getElementById("confirmPassword").classList.toggle("is-invalid", !passwordsMatch && confirmPassword !== "");
+            matchFeedback.style.display = (!passwordsMatch && confirmPassword !== "") ? "block" : "none";
+
+            updateSubmitButton();
+        }
+
+        // Toggle display of the password change form
+        function togglePasswordForm() {
+            const section = document.getElementById('passwordChangeSection');
+            if (section.style.display === 'none' || section.style.display === '') {
+                section.style.display = 'block';
+                setTimeout(() => section.classList.add('show'), 50);
+            } else {
+                section.classList.remove('show');
+                setTimeout(() => {
+                    section.style.display = 'none';
+                    document.getElementById('changePasswordForm').reset();
+                    resetValidation();
+                }, 300);
+            }
+        }
+
+        // AJAX call to change password using the ProfileChangePassword endpoint
+        function changePassword() {
+            console.log("Attempting to change password...");
+            const newPassword = document.getElementById("newPassword").value;
+            $.ajax({
+                url: '@Url.Action("ProfileChangePassword", "Account")',
+                type: 'POST',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify({ newPassword: newPassword }),
+                success: function (response) {
+                    console.log("Response received:", response);
+                    if (response.success) {
+                        Swal.fire({
+                            title: 'Success!',
+                            text: response.message,
+                            icon: 'success',
+                            timer: 2000,
+                            showConfirmButton: false
+                        });
+                        document.getElementById('changePasswordForm').reset();
+                        resetValidation();
+                        togglePasswordForm();
+                    } else {
+                        Swal.fire({
+                            title: 'Error!',
+                            text: response.message,
+                            icon: 'error',
+                            timer: 2000,
+                            showConfirmButton: false
+                        });
+                    }
+                },
+                error: function () {
+                    Swal.fire({
+                        title: 'Error!',
+                        text: 'An error occurred while changing the password.',
+                        icon: 'error',
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
+                }
+            });
+        }
+    </script>
+}

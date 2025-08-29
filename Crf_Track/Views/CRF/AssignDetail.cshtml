@@ -1,0 +1,122 @@
+﻿@model Crf_Track.Models.AssignmentViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Assign CRF to Developer";
+}
+
+<div class="container mt-4">
+    <h3 class="text-center mb-4">Assign CRF to Developer</h3>
+
+    <!-- CRF Details Card -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-warning text-white">
+            <!-- Changed to bg-warning for yellow -->
+            <strong>CRF Details</strong>
+        </div>
+        <div class="card-body">
+            <p><strong>CRF ID:</strong> @Model.CrfId</p>
+            <p><strong>CRF Name:</strong> @Model.CrfName</p>
+            <p><strong>Description:</strong> @Model.CrfDescription</p>
+            <p>
+                <strong>Last Date:</strong>
+                @(Model.CrfLastDate.HasValue ? Model.CrfLastDate.Value.ToString("dd-MM-yyyy") : "N/A")
+            </p>
+        </div>
+    </div>
+
+    <!-- Assignment Form -->
+    <form id="assignForm" asp-action="AssignDetail" method="post">
+        <input type="hidden" name="CrfId" value="@Model.CrfId" />
+
+        <div id="developerContainer">
+            <div class="form-group mb-3 developer-select">
+                <label>Assign Developer</label>
+                <select name="SelectedDeveloperCodes" class="form-control" required style="border-color: red;">
+                    <!-- Red border applied here -->
+                    <option value="">Select Developer</option>
+                    @foreach (var dev in Model.Developers)
+                    {
+                        <option value="@dev.EmpCode">@dev.EmpName</option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        <button type="button" id="addDeveloperBtn" class="btn btn-link">
+            <i class="fas fa-plus-circle"></i> Add Another Developer
+        </button>
+
+        <div class="text-end mt-3">
+            <button type="submit" class="btn btn-primary">Assign</button>
+            <a asp-action="Status" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<div id="successOverlay" class="success-overlay" style="display:none;">
+    <i class="fas fa-check-circle"></i>
+    <h3>CRF assigned successfully!</h3>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("#addDeveloperBtn").click(function () {
+                var newSelect = $(".developer-select").first().clone();
+                newSelect.find("select").val("");
+                $("#developerContainer").append(newSelect);
+            });
+
+            // AJAX form submission
+            $("#assignForm").submit(function (e) {
+                e.preventDefault();
+                var form = $(this);
+                $.ajax({
+                    url: form.attr("action"),
+                    method: form.attr("method"),
+                    data: form.serialize(),
+                    success: function (response) {
+                        if (response.success) {
+                            $("#successOverlay").fadeIn(500, function () {
+                                setTimeout(function () {
+                                    window.location.href = '@Url.Action("Index", "Home")';
+                                }, 2000);
+                            });
+                        } else {
+                            alert("Assignment failed: " + response.message);
+                        }
+                    },
+                    error: function () {
+                        alert("An error occurred while assigning the CRF. Please try again.");
+                    }
+                });
+            });
+        });
+    </script>
+}
+
+<style>
+    .developer-select {
+        margin-bottom: 15px;
+    }
+
+    .success-overlay {
+        position: fixed;
+        top: 40%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: rgba(40, 167, 69, 0.9);
+        color: white;
+        padding: 30px;
+        border-radius: 10px;
+        text-align: center;
+        font-size: 1.2rem;
+        z-index: 9999;
+    }
+
+        .success-overlay i {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+</style>
